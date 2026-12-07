@@ -28,7 +28,7 @@ python run.py agent/game/play_keyboard.py
 
 Click **Inkling Football | You vs Inkling 2 Mini** and press **Enter**. Move with the **arrow keys**, short pass with **S**, long pass with **W**, lob with **A**, and shoot with **D**. Hold **Shift** to sprint or **Space** to press. **Q** switches players, **F** slides, **P** pauses and **Esc** quits. Simulation time waits for the opponent's next decision. To check the installation, add `--smoke-test` for eight ticks of rendered play with synthetic keyboard input.
 
-The main and defensive adapters are separate rank-8 LoRAs for `thinkingmachines/Inkling-2-Mini`. To upload a prepared bundle to your own Hugging Face account, sign in with `hf auth login` and run `python training/publish_football_adapters.py /absolute/path/to/bundle`. The uploader verifies the tensors locally and checks the remote SHA-256 values after upload. The default repository is private.
+The main and defensive adapters for `ronaldo-mini-2` are separate rank-8 LoRAs for `thinkingmachines/Inkling-2-Mini`. To upload a prepared bundle to your own Hugging Face account, sign in with `hf auth login` and run `python training/publish_football_adapters.py /absolute/path/to/bundle`. The uploader defaults to a private repository named `ronaldo-mini-2` and verifies both weights against their SHA-256 checksums after upload.
 
 ## Results
 

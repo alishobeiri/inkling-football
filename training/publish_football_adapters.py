@@ -55,7 +55,7 @@ def publish(bundle, name, public=False):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bundle",type=Path,help="Directory with the main adapter, defense/ and checksums.json")
-    parser.add_argument("--name",default="inkling-football",help="Model repository name in your personal account")
+    parser.add_argument("--name",default="ronaldo-mini-2",help="Model repository name in your personal account (default: ronaldo-mini-2)")
     parser.add_argument("--public",action="store_true",help="Use a publicly visible model repository")
     args=parser.parse_args()
     if not args.name or "/" in args.name:
