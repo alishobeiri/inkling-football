@@ -15,6 +15,31 @@ For a longer look at how the agent plays between chances, [watch a match replay 
 
 Across 320 held-out matches on Hard, the evaluated policy won 239 (74.7%), drew 58 and lost 23. It scored 742 goals, conceded 220 and won 135 matches with a clean sheet. [Held-out scorecard](runs/showcase/established-all-held-out.json)
 
+## Value-function graphs
+
+### What is a position worth on Hard?
+
+The model estimates how many goals Inkling will score minus how many it will concede over the next 28 seconds. The top row shows its estimates. The bottom row shows what happened across 46,045 open-play positions from 320 held-out Hard matches. Both rows use net goals per 100 positions, and Inkling attacks to the right.
+
+![Four pitch heatmaps comparing estimated and observed 28-second net goals for Inkling and opponent possession on Hard](runs/charts/hard-pitch-value-28s.png)
+
+One place the model underestimated danger was the central cell second from Inkling’s goal. With the opponent in possession there, the model estimated **+2** net goals per 100 positions for Inkling. The observed value was **−10**. [Pitch-cell data](runs/charts/hard-pitch-value-28s.json)
+
+### How does direction matter on Medium?
+
+These maps group short passes and sprints by where Inkling had the ball and whether the directional input pointed toward, across or away from the center of the opposing goal. Darker cells show where Inkling scored more often in the next 10 seconds. Gray cells had fewer than 30 decisions or fewer than five distinct match seeds.
+
+![Six Medium pitch heatmaps showing observed scoring probability after short passes and sprints in three directions](runs/action-goal-values/pass-sprint-directions.png)
+
+<details>
+<summary>See the Medium pitch map split by possession</summary>
+
+This map shows the chance Inkling scores minus the chance it concedes in the next 10 seconds, in percentage points. The left panel covers positions where Inkling’s controlled player had the ball. The right panel covers opponent possession.
+
+![Two Medium pitch heatmaps showing 10-second net goal probability by possession](runs/action-goal-values/field-value-heatmap.png)
+
+</details>
+
 ## Explore the project
 
 | Folder | Contents |
