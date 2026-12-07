@@ -12,6 +12,9 @@ def publish(bundle, name, public=False):
     bundle = bundle.resolve()
     manifest = json.loads((bundle/"checksums.json").read_text())
     files = ["README.md", "LICENSE", "checksums.json"]
+    source_files = ("player_context.py", "passing_target_comparison.py", "tactics.txt",
+                    "example-pass.json", "football-controller.zip")
+    files.extend(name for name in source_files if (bundle / name).is_file())
     digests = {}
     for role, prefix in (("main",""),("defense","defense/")):
         tensors = prefix+"adapter_model.safetensors"
