@@ -1,0 +1,6 @@
+.deps/
+.football/
+.training/
+.env
+__pycache__/
+runs/

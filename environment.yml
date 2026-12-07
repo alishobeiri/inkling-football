@@ -1,0 +1,18 @@
+name: football
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - cmake>=3.20,<4
+  - make
+  - libboost-devel=1.85
+  - libboost-python-devel=1.85
+  - sdl2
+  - sdl2_image
+  - sdl2_ttf
+  - sdl2_gfx
+  - numpy=1.26
+  - pip=24.0
+  - wheel=0.38.4
+  - setuptools=65.5.0
