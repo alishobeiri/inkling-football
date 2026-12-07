@@ -11,6 +11,25 @@ Inkling 2 Mini controls one player at a time in 11v11 Google Research Football. 
 
 For a longer look at how the agent plays between chances, [watch a match replay (5:01)](media/match-15152.mp4).
 
+## Play against Inkling with your keyboard
+
+You control the left team in a full 11v11 match. Inkling controls one player on the right. The game window waits at kickoff while you get ready.
+
+Use the Google Research Football environment from [Run the code](#run-the-code) with `pygame` installed. For inference, install `tinker`, `tml-renderers`, `python-dotenv` and `numpy` in the same environment or point `--inference-python` at a separate interpreter. Set `TINKER_API_KEY` and the two sampler paths you have access to in your local `.env`:
+
+```dotenv
+INKLING_CHECKPOINT=tinker://YOUR_MAIN_RUN/sampler_weights/YOUR_MAIN_CHECKPOINT
+INKLING_DEFENSE_CHECKPOINT=tinker://YOUR_DEFENSE_RUN/sampler_weights/YOUR_DEFENSE_CHECKPOINT
+```
+
+```sh
+python run.py agent/game/play_keyboard.py
+```
+
+Click **Inkling Football | You vs Inkling 2 Mini** and press **Enter**. Move with the **arrow keys**, short pass with **S**, long pass with **W**, lob with **A**, and shoot with **D**. Hold **Shift** to sprint or **Space** to press. **Q** switches players, **F** slides, **P** pauses and **Esc** quits. Simulation time waits for the opponent's next decision. To check the installation, add `--smoke-test` for eight ticks of rendered play with synthetic keyboard input.
+
+The main and defensive adapters are separate rank-8 LoRAs for `thinkingmachines/Inkling-2-Mini`. To upload a prepared bundle to your own Hugging Face account, sign in with `hf auth login` and run `python training/publish_football_adapters.py /absolute/path/to/bundle`. The uploader verifies the tensors locally and checks the remote SHA-256 values after upload. The default repository is private.
+
 ## Results
 
 Across 320 held-out matches on Hard, the evaluated policy won 239 (74.7%), drew 58 and lost 23. It scored 742 goals, conceded 220 and won 135 matches with a clean sheet. [Held-out scorecard](runs/showcase/established-all-held-out.json)
